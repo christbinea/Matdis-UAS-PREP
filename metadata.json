@@ -1,0 +1,8 @@
+{
+  "name": "MD HOLY PREP",
+  "description": "Arsip dan ruang latihan soal asli UAS Matematika Diskret 1 (CSGE601010) Fakultas Ilmu Komputer Universitas Indonesia.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

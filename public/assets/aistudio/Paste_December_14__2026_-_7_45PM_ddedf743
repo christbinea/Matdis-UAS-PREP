@@ -1,0 +1,581 @@
+# Rangkuman Lengkap Materi UAS – Matematika Diskrit 1 (MD1)
+
+> **Referensi Utama:** *Discrete Mathematics and Its Applications, Eighth Edition* (Kenneth H. Rosen)  
+> **Cakupan Materi:** Himpunan & Kardinalitas, Barisan & Penjumlahan, Fungsi, Induksi Matematika, dan Kombinatorik (Aturan Berhitung).
+
+---
+
+# 1. Himpunan (*Sets*)
+
+## 1.1 Mengenal Himpunan
+
+* **Himpunan (*Set*):** Kumpulan objek yang **unik** (tidak memperhatikan pengulangan dan tidak memperhatikan urutan).
+* **Elemen / Anggota:** Objek-objek yang berada di dalam suatu himpunan.
+  * $2 \in A$ dibaca: "$2$ adalah anggota himpunan $A$".
+  * $4 \notin A$ dibaca: "$4$ bukan anggota himpunan $A$".
+
+### Cara Penulisan Himpunan
+1. **Metode Roster (Daftar):** Menuliskan anggota himpunan satu per satu di dalam kurung kurawal.
+   * Contoh berhingga: $V = \{a, e, i, o, u\}$
+   * Contoh tak berhingga (menggunakan elipsis `...` jika polanya jelas): $O = \{1, 3, 5, 7, 9, \dots\}$
+2. **Metode Set-Builder (Kriteria):** Menuliskan syarat atau properti yang harus dipenuhi oleh setiap anggota.
+   * **Bentuk umum:** $H = \{x \mid P(x)\}$ (dibaca: himpunan semua $x$ sedemikian sehingga $x$ memenuhi sifat $P(x)$).
+   * Contoh: $O = \{x \mid x \text{ bilangan bulat ganjil positif}, x < 10\}$
+
+### Jenis-Jenis Himpunan Bilangan yang Sering Muncul
+
+| Notasi | Nama Himpunan | Definisi / Anggota |
+| :---: | :--- | :--- |
+| $\mathbb{N}$ | **Bilangan Natural / Cacah** | $\{0, 1, 2, 3, \dots\}$ *(Catatan: pada mata kuliah ini dan buku Rosen, $0 \in \mathbb{N}$)* |
+| $\mathbb{Z}$ | **Bilangan Bulat** | $\{\dots, -2, -1, 0, 1, 2, \dots\}$ |
+| $\mathbb{Z}^+$ | **Bilangan Bulat Positif** | $\{1, 2, 3, \dots\}$ |
+| $\mathbb{Q}$ | **Bilangan Rasional** | $\{p/q \mid p, q \in \mathbb{Z} \text{ dan } q \neq 0\}$ |
+| $\mathbb{R}$ | **Bilangan Riil** | Seluruh bilangan pada garis bilangan (gabungan bilangan rasional dan irasional) |
+| $\mathbb{C}$ | **Bilangan Kompleks** | Bilangan riil dan imajiner, berbentuk $a + bi$ dengan $a, b \in \mathbb{R}$ dan $i = \sqrt{-1}$ |
+
+---
+
+## 1.2 Hubungan Antar Himpunan
+
+### 1. Kesamaan Himpunan ($A = B$)
+* Dua himpunan $A$ dan $B$ dikatakan **sama** ($A = B$) jika dan hanya jika elemen-elemen di $A$ dan $B$ persis sama.
+* Secara formal: $A = B \iff \forall x \ (x \in A \leftrightarrow x \in B)$, atau ekuivalen dengan $A \subseteq B \land B \subseteq A$.
+* **Urutan dan duplikasi elemen tidak berpengaruh.**
+  * Contoh: Jika $A = \{1, 3, 5\}$ dan $B = \{3, 5, 1\}$, maka $A = B$.
+
+### 2. Himpunan Bagian / Subset ($A \subseteq B$)
+* $A \subseteq B$ jika **setiap anggota $A$ juga merupakan anggota $B$**.
+* Secara formal: $A \subseteq B \iff \forall x \ (x \in A \to x \in B)$.
+* **Sifat yang selalu berlaku:**
+  * $A \subseteq A$ (setiap himpunan merupakan subset dari dirinya sendiri).
+  * $\emptyset \subseteq A$ (himpunan kosong merupakan subset dari sembarang himpunan).
+  * **Transitivitas:** Jika $A \subseteq B$ dan $B \subseteq C$, maka $A \subseteq C$.
+
+### 3. Proper Subset ($A \subset B$)
+* $A \subset B$ jika $A \subseteq B$ **dan** $A \neq B$.
+* Artinya, semua anggota $A$ ada di $B$, dan **harus ada minimal satu anggota $B$ yang tidak ada di $A$**.
+* Secara formal: $\forall x \ (x \in A \to x \in B) \land \exists x \ (x \in B \land x \notin A)$.
+
+### 4. Himpunan Kosong (*Empty Set*)
+* Himpunan yang tidak memiliki anggota sama sekali.
+* Notasi: $\emptyset$ atau $\{\}$.
+* **Perbedaan penting mengenai jumlah elemen:**
+  * $|\emptyset| = 0$ (tidak ada elemen di dalamnya).
+  * $|\{\emptyset\}| = 1$ (ada $1$ elemen di dalamnya, yaitu himpunan kosong itu sendiri).
+* **Peringatan konsep:** $\emptyset \subseteq A$ **selalu benar** untuk sembarang himpunan $A$, tetapi $\emptyset \in A$ **belum tentu benar** (hanya benar apabila $\emptyset$ memang tercantum secara eksplisit sebagai elemen di dalam $A$).
+
+---
+
+## 1.3 Kardinalitas dan Power Set
+
+### Kardinalitas ($|S|$)
+* **Kardinalitas** $|S|$ menyatakan **jumlah elemen berbeda** di dalam himpunan $S$.
+  * Contoh: $|\{a, b, c\}| = 3$, $|\emptyset| = 0$, $|\{\emptyset\}| = 1$.
+* **Finite (Berhingga):** Himpunan yang memiliki tepat $n$ anggota (untuk suatu bilangan bulat non-negatif $n$).
+* **Infinite (Tak Berhingga):** Himpunan yang jumlah anggotanya tidak berhingga.
+
+### Power Set / Himpunan Kuasa ($\mathcal{P}(S)$)
+* **Definisi:** Himpunan yang anggotanya adalah **semua subset** dari himpunan $S$.
+  * Contoh: Jika $S = \{a, b\}$, maka $\mathcal{P}(S) = \{\emptyset, \{a\}, \{b\}, \{a, b\}\}$.
+* **Formula Kardinalitas:**
+  $$\text{Jika } |S| = n, \text{ maka } |\mathcal{P}(S)| = 2^n$$
+* **Sifat dasar:** Untuk sembarang himpunan $A$, selalu berlaku $\emptyset \in \mathcal{P}(A)$ dan $A \in \mathcal{P}(A)$ (karena $\emptyset \subseteq A$ dan $A \subseteq A$).
+
+---
+
+## 1.4 Ordered $n$-Tuple, Cartesian Product, dan Relasi
+
+### Ordered $n$-Tuple
+* Kumpulan terurut dari $n$ elemen dengan bentuk $(a_1, a_2, \dots, a_n)$, di mana **urutan sangat penting**.
+* Dua $n$-tuple dikatakan sama jika dan hanya jika setiap elemen pada posisi yang bersesuaian bernilai sama:
+  $$(a_1, a_2, \dots, a_n) = (b_1, b_2, \dots, b_n) \iff a_i = b_i \text{ untuk semua } i = 1, 2, \dots, n$$
+* Contoh: $(1, 2) = (1, 2)$, tetapi $(1, 2) \neq (2, 1)$.
+
+### Cartesian Product ($A \times B$)
+* **Definisi:** Himpunan semua pasangan terurut $(a, b)$ dengan $a \in A$ dan $b \in B$.
+  $$A \times B = \{(a, b) \mid a \in A \land b \in B\}$$
+* Contoh: Jika $A = \{1, 2\}$ dan $B = \{x, y\}$, maka:
+  $$A \times B = \{(1, x), (1, y), (2, x), (2, y)\}$$
+* **Urutan penting:** Umumnya $A \times B \neq B \times A$ (kecuali jika $A = B$, atau salah satunya adalah $\emptyset$).
+* **Kardinalitas:**
+  $$|A \times B| = |A| \times |B|$$
+
+### Relasi (*Relation*)
+* **Definisi:** Suatu relasi $R$ dari himpunan $A$ ke himpunan $B$ adalah **himpunan bagian (subset) dari $A \times B$**, ditulis $R \subseteq A \times B$.
+* Contoh: Jika $A = \{1, 2, 3\}$ dan $B = \{2, 3, 4, 5\}$, maka $R = \{(1, 3), (1, 5), (2, 2), (2, 4), (3, 3), (3, 5)\}$ merupakan salah satu relasi dari $A$ ke $B$.
+
+---
+
+## 1.5 Operasi Himpunan
+
+| Operasi | Notasi | Definisi Formal | Makna / Contoh |
+| :--- | :---: | :--- | :--- |
+| **Union** (Gabungan) | $A \cup B$ | $\{x \mid x \in A \lor x \in B\}$ | Elemen di $A$ **atau** di $B$ (atau keduanya).<br>Contoh: $\{1, 2, 3\} \cup \{3, 4, 5\} = \{1, 2, 3, 4, 5\}$ |
+| **Intersection** (Irisan) | $A \cap B$ | $\{x \mid x \in A \land x \in B\}$ | Elemen yang ada di $A$ **dan** di $B$ sekaligus.<br>Contoh: $\{1, 2, 3\} \cap \{3, 4, 5\} = \{3\}$ |
+| **Difference** (Selisih) | $A - B$ | $\{x \mid x \in A \land x \notin B\}$ | Elemen di $A$ yang **tidak** ada di $B$.<br>Definisi ekuivalen: $A - B = A \cap B^c$.<br>Contoh: $\{1, 2, 3\} - \{3, 4, 5\} = \{1, 2\}$.<br>*Urutan penting: umumnya $A - B \neq B - A$.* |
+| **Complement** (Komplemen) | $A^c$ atau $\bar{A}$ | $\{x \in U \mid x \notin A\} = U - A$ | Semua elemen di semesta $U$ yang bukan anggota $A$.<br>Contoh: $U = \mathbb{Z}^+, A = \{x \in \mathbb{Z}^+ \mid x > 10\} \implies A^c = \{1, 2, \dots, 10\}$.<br>**Komplemen selalu bergantung pada semesta $U$.** |
+| **Symmetric Difference** (XOR) | $A \oplus B$ | $(A - B) \cup (B - A)$ atau $(A \cup B) - (A \cap B)$ | Elemen yang ada di $A$ atau $B$, **tetapi tidak di keduanya**.<br>Contoh: $\{1, 2, 3\} \oplus \{3, 4, 5\} = \{1, 2, 4, 5\}$ |
+| **Disjoint** (Saling Lepas) | $A \cap B = \emptyset$ | Tidak memiliki elemen sekutu | Kondisi ketika dua himpunan tidak beririsan sama sekali. |
+
+> **Tambahan — Union & Intersection Tergeneralisasi:**  
+> Untuk koleksi himpunan $A_1, A_2, \dots, A_n$ (atau hingga tak hingga):
+> * $\displaystyle \bigcup_{i=1}^{n} A_i = A_1 \cup A_2 \cup \dots \cup A_n$ (elemen yang ada di **setidaknya satu** himpunan $A_i$).
+> * $\displaystyle \bigcap_{i=1}^{n} A_i = A_1 \cap A_2 \cap \dots \cap A_n$ (elemen yang ada di **semua** himpunan $A_i$).
+
+---
+
+## 1.6 Aturan-Aturan / Identitas Himpunan (*Set Identities*)
+
+Berikut adalah hukum-hukum himpunan (dengan $U$ menyatakan himpunan semesta / *universe*):
+
+| Nama Hukum | Identitas |
+| :--- | :--- |
+| **Identity laws** | $A \cup \emptyset = A \qquad\qquad A \cap U = A$ |
+| **Domination laws** | $A \cup U = U \qquad\qquad A \cap \emptyset = \emptyset$ |
+| **Idempotent laws** | $A \cup A = A \qquad\qquad A \cap A = A$ |
+| **Complementation / Double Complement law** | $(A^c)^c = A$ |
+| **Complement laws** | $A \cup A^c = U \qquad\qquad A \cap A^c = \emptyset$ |
+| **Commutative laws** | $A \cup B = B \cup A \qquad\qquad A \cap B = B \cap A$ |
+| **Associative laws** | $(A \cup B) \cup C = A \cup (B \cup C)$<br>$(A \cap B) \cap C = A \cap (B \cap C)$ |
+| **Distributive laws** | $A \cup (B \cap C) = (A \cup B) \cap (A \cup C)$<br>$A \cap (B \cup C) = (A \cap B) \cup (A \cap C)$ |
+| **De Morgan's laws** | $(A \cup B)^c = A^c \cap B^c$<br>$(A \cap B)^c = A^c \cup B^c$ |
+| **Absorption laws** | $A \cup (A \cap B) = A$<br>$A \cap (A \cup B) = A$ |
+| **Definisi Set Difference** *(kunci pembuktian)* | $A - B = A \cap B^c$ |
+
+---
+
+## 1.7 Finite vs Infinite & Countability
+
+### Finite vs Infinite
+* **Finite:** Jumlah anggotanya tepat $n$ (berhingga). Contoh: $\{1, 2, 3\} \implies |S| = 3$.
+* **Infinite:** Jumlah anggotanya tidak berhingga (tidak memiliki anggota terakhir). Contoh: $\mathbb{Z}^+ = \{1, 2, 3, \dots\}$.
+
+### Countable vs Uncountable
+* **Countable (Terhitung):**
+  Suatu himpunan disebut *countable* jika merupakan salah satu dari:
+  1. Himpunan **finite**, **ATAU**
+  2. Himpunan **infinite** yang elemen-elemennya dapat dipasangkan satu-satu (bijektif) dengan himpunan bilangan bulat positif $\mathbb{Z}^+ = \{1, 2, 3, \dots\}$. Himpunan jenis ini disebut **countably infinite**, dengan kardinalitas $\aleph_0$ (*aleph-null*).
+     * Contoh *countably infinite*: himpunan bilangan ganjil positif $\{1, 3, 5, 7, \dots\}$, $\mathbb{Z}$, $\mathbb{Q}$.
+* **Uncountable (Tak Terhitung):**
+  Himpunan **infinite** yang **tidak dapat** dipasangkan satu-satu (tidak ada fungsi bijektif) dengan $\mathbb{Z}^+$.
+  * Contoh: $\mathbb{R}$ (bilangan riil).
+  * **Fakta penting:** Setiap interval bilangan riil tak-degenerat (misalnya $(a, b)$ dengan $a < b$, $(0, \infty)$, $(-\infty, 0)$) bersifat **uncountable**.
+
+### Pembuktian & Teorema Countably Infinite
+* **Cara Membuktikan Himpunan $A$ Countably Infinite:**  
+  Tunjukkan bahwa terdapat **fungsi bijektif** $f : \mathbb{Z}^+ \to A$ (atau $f : A \to \mathbb{Z}^+$), yaitu fungsi yang sekaligus **injektif** dan **surjektif**.
+  * *Ilustrasi:* Membuktikan $A = \{1, 3, 5, 7, \dots\}$ (bilangan ganjil positif) *countably infinite*:
+    * Definisikan $f : \mathbb{Z}^+ \to A$ dengan $f(n) = 2n - 1$.
+    * **Injektif:** Jika $f(n) = f(m)$, maka $2n - 1 = 2m - 1 \implies n = m$.
+    * **Surjektif:** Setiap bilangan ganjil positif $y \in A$ dapat ditulis dalam bentuk $y = 2k - 1$ untuk suatu $k \in \mathbb{Z}^+$, sehingga $f(k) = y$.
+    * Karena $f$ bijektif, maka $A$ *countably infinite* (sehingga *countable*).
+
+* **Tiga Teorema Utama Countability:**
+  1. Jika $A \subseteq B$ dan $B$ **countable**, maka $A$ **countable**.
+  2. Jika $A \subseteq B$ dan $A$ **uncountable**, maka $B$ **uncountable**.
+  3. Jika $A$ dan $B$ **countable**, maka $A \cup B$ **countable**.
+
+---
+
+## 1.8 Cheat Sheet Himpunan
+
+| Konsep / Notasi | Ringkasan Penting |
+| :---: | :--- |
+| $\emptyset \subseteq A$ | Selalu benar |
+| $\emptyset \in A$ | Belum tentu benar |
+| $A \subseteq A$ | Subset boleh sama dengan himpunan asalnya |
+| $A \subset B$ | Proper subset: harus memenuhi $A \subseteq B$ dan $A \neq B$ |
+| $A - B$ | Urutan penting; umumnya $A - B \neq B - A$ |
+| $\cup$ | Logika **OR** (atau) |
+| $\cap$ | Logika **AND** (dan) |
+| $A^c$ | Bergantung pada himpunan semesta $U$ |
+| $|\mathcal{P}(A)|$ | Jika $|A| = n$, maka $|\mathcal{P}(A)| = 2^n$ |
+| **Countable** | Finite, atau infinite yang dapat dipasangkan satu-satu (bijektif) dengan $\mathbb{Z}^+$ |
+
+---
+
+# 2. Barisan & Penjumlahan (*Sequences & Summations*)
+
+## 2.1 Barisan (*Sequences*)
+
+* **Definisi:** Barisan adalah suatu **fungsi** yang memetakan subset dari himpunan bilangan bulat (umumnya $\{0, 1, 2, 3, 4, \dots\}$ atau $\{1, 2, 3, \dots\}$) ke suatu himpunan $S$.
+* **Notasi:**
+  * $\{a_n\}$ : menyatakan keseluruhan barisan.
+  * $a_i$ : elemen / suku ke-$i$ dari barisan $\{a_n\}$.
+  * $a_n$ : hasil pemetaan (nilai suku) untuk bilangan bulat $n$.
+
+### Jenis Barisan Khusus
+1. **Barisan Aritmatika (*Arithmetic Progression*):**
+   * Bentuk umum: $a,\ a + d,\ a + 2d,\ \dots,\ a + nd$ (dengan suku ke-$n$ dimulai dari $n=0$: $a_n = a + nd$).
+   * $a$ : suku pertama (*initial term*).
+   * $d$ : beda atau selisih tetap antar suku berurutan (*common difference*).
+2. **Barisan Geometri (*Geometric Progression*):**
+   * Bentuk umum: $a,\ ar,\ ar^2,\ ar^3,\ ar^4,\ \dots,\ ar^n$ (dengan suku ke-$n$ dimulai dari $n=0$: $a_n = ar^n$).
+   * $a$ : suku pertama (*initial term*).
+   * $r$ : rasio tetap antar suku berurutan (*common ratio*).
+
+### Relasi Rekurensi (*Recurrence Relation*)
+* **Definisi:** Persamaan yang menyatakan **hubungan suku $a_n$ dengan satu atau lebih suku sebelumnya**, yaitu $a_0, a_1, a_2, \dots, a_{n-1}$, untuk bilangan bulat $n$ dengan $n \ge n_0$ dan $n_0 \ge 1$.
+* **Contoh klasik:** Barisan Fibonacci, $f_n = f_{n-1} + f_{n-2}$ untuk $n \ge 2$, dengan kondisi awal (*initial conditions*) $f_0 = 0$ dan $f_1 = 1$.
+* *(Penjelasan tambahan)*: **Kondisi awal** memberikan nilai suku-suku sebelum $n_0$ sehingga seluruh barisan dapat ditentukan secara unik.
+
+---
+
+## 2.2 Penjumlahan (*Summation* / Notasi Sigma)
+
+* **Definisi:** Misalkan terdapat suatu barisan $\{a_n\}$ serta dua bilangan bulat $m$ dan $n$ dengan $m \le n$. Penjumlahan suku dari indeks $m$ hingga $n$ didefinisikan sebagai:
+  $$\sum_{i=m}^{n} a_i = a_m + a_{m+1} + a_{m+2} + \dots + a_{n-1} + a_n$$
+* **Komponen Notasi:**
+  * $i$ : indeks penjumlahan (*index of summation*).
+  * $m$ : batas bawah penjumlahan (*lower limit*).
+  * $n$ : batas atas penjumlahan (*upper limit*).
+
+### Sifat Linearitas Sigma *(Tambahan Penting)*
+Untuk konstanta $c$ dan barisan $\{a_k\}, \{b_k\}$:
+* $\displaystyle \sum_{k=m}^{n} (c \cdot a_k) = c \sum_{k=m}^{n} a_k$
+* $\displaystyle \sum_{k=m}^{n} (a_k \pm b_k) = \sum_{k=m}^{n} a_k \pm \sum_{k=m}^{n} b_k$
+* $\displaystyle \sum_{k=1}^{n} c = n \cdot c$, dan secara umum $\displaystyle \sum_{k=m}^{n} c = (n - m + 1) \cdot c$ (banyaknya suku dari $m$ sampai $n$ inklusif adalah $n - m + 1$).
+
+### Pergeseran Indeks (*Index Shifting*)
+Batas bawah dan batas atas sigma dapat digeser tanpa mengubah nilai penjumlahan dengan mensubstitusi indeks baru:
+$$\sum_{i=1}^{N} i^2 = \sum_{j=0}^{N-1} (j + 1)^2 = \sum_{k=2}^{N+1} (k - 1)^2$$
+
+* **Cara kerja substitusi:**
+  * Menggeser batas bawah $i = 1 \to j = 0$: Tetapkan $j = i - 1 \iff i = j + 1$.
+    * Batas bawah baru: $i = 1 \implies j = 0$.
+    * Batas atas baru: $i = N \implies j = N - 1$.
+    * Ekspresi dalam sigma: $i^2 \implies (j + 1)^2$.
+  * Menggeser batas bawah $i = 1 \to k = 2$: Tetapkan $k = i + 1 \iff i = k - 1$.
+    * Batas bawah baru: $i = 1 \implies k = 2$.
+    * Batas atas baru: $i = N \implies k = N + 1$.
+    * Ekspresi dalam sigma: $i^2 \implies (k - 1)^2$.
+
+### Penjumlahan Ganda (*Double Summation*)
+Pada penjumlahan ganda, evaluasi selalu dilakukan dari **sigma bagian dalam terlebih dahulu** (variabel luar dianggap sebagai konstanta), lalu hasilnya dijumlahkan pada **sigma bagian luar**.
+* Contoh:
+  $$\sum_{i=1}^{4} \sum_{j=1}^{3} ij = \sum_{i=1}^{4} (i \cdot 1 + i \cdot 2 + i \cdot 3) = \sum_{i=1}^{4} 6i = 6(1 + 2 + 3 + 4) = 60$$
+
+### Tabel Rumus Penjumlahan Penting (*Useful Summation Formulae*)
+
+| Bentuk Penjumlahan (*Sum*) | Bentuk Tertutup (*Closed Form*) |
+| :---: | :---: |
+| $\displaystyle \sum_{k=0}^{n} ar^k \quad (r \neq 0)$ | $\displaystyle \frac{ar^{n+1} - a}{r - 1}, \quad r \neq 1$ *(jika $r = 1$, hasilnya $a(n+1)$)* |
+| $\displaystyle \sum_{k=1}^{n} k$ | $\displaystyle \frac{n(n + 1)}{2}$ |
+| $\displaystyle \sum_{k=1}^{n} k^2$ | $\displaystyle \frac{n(n + 1)(2n + 1)}{6}$ |
+| $\displaystyle \sum_{k=1}^{n} k^3$ | $\displaystyle \frac{n^2(n + 1)^2}{4}$ |
+| $\displaystyle \sum_{k=0}^{\infty} x^k, \quad |x| < 1$ | $\displaystyle \frac{1}{1 - x}$ |
+| $\displaystyle \sum_{k=1}^{\infty} kx^{k-1}, \quad |x| < 1$ | $\displaystyle \frac{1}{(1 - x)^2}$ |
+
+---
+
+# 3. Fungsi (*Functions*)
+
+## 3.1 Definisi & Terminologi Fungsi
+
+* **Definisi:** Diberikan dua himpunan tak kosong (*nonempty*) $A$ dan $B$. Sebuah **fungsi** dari $A$ ke $B$, dinotasikan $f : A \to B$, adalah suatu relasi yang menghubungkan **setiap elemen di $A$** dengan **tepat satu elemen di $B$**.
+* Nama lain fungsi: **pemetaan (*mappings*)** atau **transformasi**.
+* Dalam sudut pandang himpunan: Fungsi adalah **himpunan bagian (subset) dari $A \times B$**, berupa pasangan terurut $(a, b)$ di mana setiap $a \in A$ muncul tepat satu kali sebagai elemen pertama.
+* **Kapan suatu aturan BUKAN fungsi dari $A$ ke $B$?** *(Penjelasan tambahan)*:
+  1. Ada elemen $a \in A$ yang tidak terdefinisi (contoh: pembagian dengan nol).
+  2. Ada elemen $a \in A$ yang hasil pemetaannya berada di luar kodomain $B$ ($f(a) \notin B$).
+  3. Ada elemen $a \in A$ yang dipetakan ke lebih dari satu nilai di $B$.
+
+### Terminologi Dasar
+Untuk $f : A \to B$ ("$f$ memetakan/*maps* $A$ ke $B$"):
+* **$A$ (Domain):** Daerah asal dari $f$.
+* **$B$ (Kodomain):** Daerah kawan dari $f$.
+* Jika $f(a) = b$:
+  * **$b$** disebut **peta (*image*)** dari $a$.
+  * **$a$** disebut **prapeta (*preimage*)** dari $b$.
+* **Range (Daerah Hasil):** Himpunan semua peta dari elemen-elemen domain $A$, yaitu $\{f(a) \mid a \in A\} \subseteq B$.
+* **Image dari suatu Subset $S \subseteq A$:** $f(S) = \{f(s) \mid s \in S\}$ adalah himpunan semua peta dari anggota-anggota $S$.
+
+---
+
+## 3.2 Kategori / Sifat-Sifat Fungsi
+
+### 1. Injektif (*One-to-One* / Satu-ke-Satu)
+* **Definisi:** Untuk semua $a, b \in \text{domain } f$:
+  $$f(a) = f(b) \implies a = b$$
+  Atau dalam bentuk kontraposisi yang ekuivalen:
+  $$a \neq b \implies f(a) \neq f(b)$$
+* **Intuisi:** Dua elemen berbeda di domain tidak boleh dipetakan ke elemen yang sama di kodomain. Pada diagram panah, setiap elemen di $B$ maksimal menerima **satu** panah (boleh ada elemen di $B$ yang tidak menerima panah sama sekali).
+* **Cara menyangkal (*counterexample*):** Temukan dua elemen berbeda $x_1 \neq x_2$ di domain sedemikian sehingga $f(x_1) = f(x_2)$.
+
+### 2. Surjektif (*Onto* / Pada)
+* **Definisi:** Untuk setiap elemen $b \in B$, terdapat setidaknya satu elemen $a \in A$ sehingga $f(a) = b$.
+  $$\forall b \in B,\ \exists a \in A \text{ sedemikian sehingga } f(a) = b$$
+* **Intuisi:** Seluruh elemen kodomain terpetakan ($\text{Range}(f) = \text{Kodomain}(f) = B$). Pada diagram panah, setiap elemen di $B$ minimal menerima satu panah (tidak ada elemen di $B$ yang kosong, namun boleh menerima lebih dari satu panah).
+* **Cara menyangkal (*counterexample*):** Temukan minimal satu elemen $y \in B$ yang tidak memiliki prapeta $x \in A$ (yaitu tidak ada $x \in A$ dengan $f(x) = y$).
+
+### 3. Bijektif (*One-to-One Correspondence* / Korespondensi Satu-Satu)
+* **Definisi:** Sebuah fungsi $f$ dikatakan **bijektif** jika dan hanya jika $f$ bersifat **injektif DAN surjektif**.
+* **Intuisi:** Setiap elemen di $A$ berpasangan tepat satu dengan elemen di $B$, dan setiap elemen di $B$ memiliki tepat satu pasangan di $A$.
+
+---
+
+## 3.3 Operasi Dasar, Invers, dan Komposisi Fungsi
+
+### Operasi Dasar Fungsi
+Diberikan dua buah fungsi bernilai riil $f, g : A \to \mathbb{R}$, maka untuk setiap $x \in A$:
+* **Penjumlahan:** $(f + g)(x) = f(x) + g(x)$
+* **Perkalian:** $(f \cdot g)(x) = f(x) \cdot g(x)$
+
+### Fungsi Invers (*Inverse Function*)
+* **Definisi:** Misalkan $f : A \to B$ adalah **fungsi bijektif**. Fungsi invers dari $f$, dinotasikan $f^{-1} : B \to A$, adalah fungsi yang memetakan setiap $b \in B$ ke elemen unik $a \in A$ sedemikian sehingga $f(a) = b$.
+* **Hubungan:**
+  $$f(a) = b \iff f^{-1}(b) = a$$
+* **Syarat Mutlak (*Invertibility*):** Fungsi invers **hanya ada apabila fungsi $f$ bijektif** (sebuah fungsi disebut *invertible* jika dan hanya jika bijektif).
+* **Alur pemetaan:** $f$ memetakan $a \in A \mapsto b = f(a) \in B$, sedangkan $f^{-1}$ memetakan balik $b \in B \mapsto a = f^{-1}(b) \in A$.
+
+### Komposisi Fungsi (*Composition of Functions*)
+* **Definisi:** Misalkan $A, B, C$ adalah tiga himpunan, $g : A \to B$ dan $f : B \to C$. Komposisi fungsi dari $f$ dan $g$ adalah fungsi $f \circ g : A \to C$ yang didefinisikan dengan:
+  $$(f \circ g)(a) = f(g(a)), \quad \text{untuk setiap } a \in A$$
+* **Alur pemetaan:** $A \xrightarrow{g} B \xrightarrow{f} C$, yaitu elemen $a \in A$ dipetakan lebih dulu oleh $g$ menghasilkan $g(a) \in B$, kemudian hasilnya dipetakan oleh $f$ menghasilkan $f(g(a)) \in C$.
+* *(Catatan)*: Komposisi $f \circ g$ terdefinisi apabila $\text{Range}(g) \subseteq \text{Domain}(f)$.
+
+### Catatan Tambahan: Fungsi Floor dan Ceiling
+Sering digunakan dalam fungsi diskrit dan kombinatorik:
+* **Fungsi Floor ($\lfloor x \rfloor$):** Bilangan bulat **terbesar** yang kurang dari atau sama dengan $x$ (pembulatan ke bawah pada garis bilangan). Contoh: $\lfloor 2.7 \rfloor = 2$, $\lfloor -0.5 \rfloor = -1$.
+* **Fungsi Ceiling ($\lceil x \rceil$):** Bilangan bulat **terkecil** yang lebih besar dari atau sama dengan $x$ (pembulatan ke atas pada garis bilangan). Contoh: $\lceil 2.1 \rceil = 3$, $\lceil -0.5 \rceil = 0$.
+
+---
+
+# 4. Induksi Matematika (*Mathematical Induction*)
+
+## 4.1 Pengantar: Deductive Proof vs Mathematical Induction
+
+* **Deductive Proof** (metode pembuktian dasar seperti *vacuous proof*, *trivial proof*, *direct proof*, *indirect proof* dengan kontradiksi atau kontraposisi, *biconditional proof*, pembuktian ekuivalensi, *proof by cases*, dan *counterexample*):
+  * Dimulai dari fakta-fakta (aksioma, definisi, teorema, dll.) dan premis yang diasumsikan benar.
+  * Berakhir dengan menunjukkan kesimpulan atau teorema yang ingin dibuktikan.
+* **Mathematical Induction** (lanjutan dari *Deductive Proof*):
+  * Dimulai dari pembuktian pada sekumpulan kecil kasus awal di domain (*basis step*).
+  * Berakhir dengan menarik generalisasi yang berlaku secara umum untuk seluruh elemen pada domain tersebut melalui langkah implikasi berantai (*inductive step*).
+  * *(Catatan)*: Meskipun disebut "induksi", induksi matematika merupakan metode pembuktian yang sepenuhnya rigor dan valid secara deduktif.
+
+### Dua Jenis Induksi Matematika
+1. **Induksi Matematika Biasa (*Weak Induction*)**
+2. **Induksi Kuat (*Strong Induction*)**
+
+---
+
+## 4.2 Prinsip Weak Induction vs Strong Induction
+
+Untuk membuktikan bahwa fungsi proposisi $P(n)$ bernilai **BENAR** untuk semua bilangan bulat $n \ge b$ (umumnya semua bilangan bulat positif, $b = 1$):
+
+### Weak Induction
+1. **Basis Step:** Buktikan bahwa kasus awal $P(1)$ (atau $P(b)$) bernilai **BENAR**.
+2. **Inductive Step:** Buktikan bahwa implikasi
+   $$P(k) \to P(k + 1)$$
+   bernilai **BENAR** untuk semua bilangan bulat $k \ge 1$ (atau $k \ge b$).
+
+### Strong Induction
+1. **Basis Step:** Buktikan bahwa **semua kasus awal** $P$ bernilai **BENAR** (misalnya $P(b), P(b+1), \dots, P(b_{\text{maks}})$).
+2. **Inductive Step:** Buktikan bahwa implikasi
+   $$[P(1) \land P(2) \land \dots \land P(k)] \to P(k + 1)$$
+   (atau secara umum $[P(b) \land \dots \land P(k)] \to P(k+1)$) bernilai **BENAR** untuk semua bilangan bulat $k \ge b_{\text{maks}}$.
+
+> **Fakta Penting:** Semua persoalan yang dapat dibuktikan dengan *weak induction* **pasti bisa** dibuktikan juga dengan *strong induction*. Namun, *strong induction* jauh lebih praktis ketika pembuktian $P(k+1)$ membutuhkan lebih dari satu kasus sebelumnya (bukan hanya $P(k)$, melainkan juga $P(k-1), P(k-2)$, atau suatu $P(j)$ dengan $j \le k$).
+
+---
+
+## 4.3 Struktur / Template Formal Pembuktian Weak Induction
+
+1. **Definisi $P(n)$:**  
+   Tulis definisi: `P(n): {{ pernyataan yang akan dibuktikan }}, untuk {{ domain n }}`
+2. **Basis Step:**
+   * a. Tulis: `"Buktikan P({{ nilai basis }}) benar."`
+   * b. Lakukan substitusi `{{ nilai basis }}` ke dalam pernyataan $P(n)$ dan verifikasi kebenarannya.
+   * c. Tulis: `"P({{ nilai basis }}) terbukti benar."`
+3. **Inductive Step:**
+   * a. Tulis: `"Perlu dibuktikan P(k) → P(k+1) berlaku untuk bilangan bulat k ≥ {{ nilai basis }}."`
+   * b. Tulis: `"Asumsikan hipotesis induksi P(k) berlaku."`
+     * i. Substitusi $k$ ke formula $P(n)$ sehingga berbentuk $P(k): \dots$
+   * c. Tulis: `"Perlu ditunjukkan P(k+1) juga berlaku."`
+     * i. Substitusi $k+1$ ke formula $P(n)$ sehingga berbentuk $P(k+1): \dots$
+   * d. Lakukan pembuktian $P(k+1)$ dengan memanfaatkan hipotesis induksi $P(k)$.
+   * e. Tulis: `"Terbukti P(k) → P(k+1)."`
+4. **Kesimpulan:**
+   * a. Tulis: `"P(n) terbukti."`
+   * b. Tulis: `"Untuk setiap {{ domain n }} berlaku {{ definisi P(n) di awal }}."`
+
+### Strategi Umum Tipe Persoalan Weak Induction
+* **Tipe Penjumlahan Deret / Kesamaan:** Pisahkan suku terakhir dari notasi sigma, yaitu $\sum_{i=1}^{k+1} a_i = \left(\sum_{i=1}^{k} a_i\right) + a_{k+1}$, substitusikan hipotesis induksi $P(k)$ pada bagian sigma hingga $k$, lalu sederhanakan secara aljabar hingga mencapai ruas kanan $P(k+1)$.
+* **Tipe Ketaksamaan:** Mulai dari salah satu ruas $P(k+1)$, ubah bentuknya sehingga dapat menerapkan hipotesis induksi $P(k)$, lalu gunakan sifat transitivitas ketaksamaan serta syarat domain ($k \ge \text{basis}$) untuk menjembatani hingga ruas tujuan.
+* **Tipe Keterbagian:** Nyatakan "$a$ habis dibagi $d$" sebagai $a = d \cdot m$ untuk suatu bilangan bulat $m$. Uraikan bentuk $P(k+1)$, kelompokkan suku agar bentuk $P(k)$ muncul dan dapat disubstitusi menjadi $d \cdot m$, lalu faktorkan $d$ keluar dari seluruh suku. *(Fakta berguna: perkalian dua bilangan bulat berurutan $k(k+1)$ selalu genap / habis dibagi $2$).*
+
+---
+
+## 4.4 Struktur / Template Formal Pembuktian Strong Induction
+
+1. **Definisi $P(n)$:**  
+   Tulis definisi: `P(n): {{ pernyataan yang akan dibuktikan }}, untuk {{ domain n }}.`
+2. **Basis Step:**
+   * a. Tulis: `"Buktikan {{ semua base case }} benar."`
+   * b. Lakukan substitusi ke semua *base case* yang diperlukan.
+   * c. Tulis: `"{{ semua base case }} terbukti benar."`
+3. **Inductive Step:**
+   * a. Tulis: `"Perlu dibuktikan P({{ basis terkecil }}) ∧ ... ∧ P(k) → P(k+1) berlaku untuk bilangan bulat k ≥ {{ basis terbesar }}."`
+   * b. Tulis: `"Asumsikan P(j) berlaku untuk {{ basis terkecil }} ≤ j ≤ k dan k ≥ {{ basis terbesar }}, di mana P(j): {{ substitusi j ke definisi P di awal }}."`
+   * c. Tulis: `"Perlu ditunjukkan P(k+1) juga berlaku."`
+     * i. Substitusi $k+1$ ke formula $P(n)$ sehingga berbentuk $P(k+1): \dots$
+   * d. Lakukan pembuktian $P(k+1)$. *(Wajib memastikan bahwa setiap indeks $j$ yang digunakan dari hipotesis induksi benar-benar berada pada rentang $\text{basis terkecil} \le j \le k$).*
+   * e. Tulis: `"Terbukti P({{ basis terkecil }}) ∧ ... ∧ P(k) → P(k+1)."`
+4. **Kesimpulan:**
+   * a. Tulis: `"P(n) terbukti."`
+   * b. Tulis: `"Untuk setiap {{ domain n }} berlaku {{ definisi P(n) di awal }}."`
+
+### Strategi Umum Tipe Persoalan Strong Induction
+* **Tipe Barisan Rekursif:** Banyaknya *base case* harus cukup agar saat membuktikan $P(k+1)$ untuk $k \ge \text{basis terbesar}$, seluruh suku sebelumnya yang dipanggil oleh relasi rekurensi (misal $a_k, a_{k-1}, a_{k-2}$ untuk rekurensi orde 3) memiliki indeks yang masuk dalam rentang hipotesis induksi.
+* **Tipe Kombinasi Linear:** Untuk membuktikan setiap bilangan $n \ge n_0$ dapat ditulis sebagai $ax + by$ dengan $x, y \in \mathbb{Z}_{\ge 0}$ (misal $a < b$), umumnya diperlukan sebanyak $a$ *base case* berurutan ($n_0, n_0+1, \dots, n_0+a-1$). Pada *inductive step*, tulis $k+1 = (k + 1 - a) + a$, lalu gunakan hipotesis induksi pada $j = k + 1 - a$ (yang dijamin berada di antara $n_0$ dan $k$) lalu tambahkan $1$ pada koefisien $a$.
+* **Tipe Bilangan Irasional (Kombinasi Strong Induction & Kontradiksi):** Mendefinisikan $P(n)$ terhadap pembilang pecahan (misal $\sqrt{p} \neq n/b$ untuk setiap $b \in \mathbb{Z}^+$), lalu membuktikan $P(k+1)$ dengan metode kontradiksi hingga mendapatkan pembilang baru $c$ yang lebih kecil ($1 \le c \le k$) sehingga bertentangan dengan hipotesis induksi $P(c)$.
+
+### Konsep Pendukung Pembuktian (Logika & Teori Bilangan)
+1. **Prinsip *Proof by Contradiction*:**  
+   Untuk membuktikan implikasi $p \to q$, asumsikan $p \to q$ bernilai **salah**:
+   $$\neg(p \to q) \equiv \neg(\neg p \lor q) \equiv p \land \neg q$$
+   Dengan mengasumsikan $p$ benar dan $q$ salah ($\neg q$), turunkan suatu kontradiksi (misalnya menghasilkan $\neg p$). Karena timbul kontradiksi, maka pengandaian salah sehingga $p \to q$ harus benar.
+2. **Definisi Keterbagian (*Divisibility*):**  
+   Jika $a = bc$ untuk suatu bilangan bulat $a, b, c$ (dengan $b \neq 0$), maka $b$ habis membagi $a$, ditulis $b \mid a$ (dan $b \mid bc$).
+3. **Euclid's Lemma:**  
+   Jika $p$ adalah **bilangan prima** dan $p \mid ab$, maka:
+   $$p \mid a \quad \lor \quad p \mid b$$
+   Sebagai akibat langsung, jika $p$ prima dan $p \mid m^2$, maka pasti $p \mid m$.
+
+---
+
+# 5. Kombinatorik (*Counting*)
+
+## 5.1 Empat Aturan Dasar Berhitung
+
+Hampir seluruh persoalan kombinatorik dipecahkan melalui empat aturan dasar berikut:
+
+### 1. Aturan Penjumlahan (*Sum Rule*)
+* **Rumus:** $n_1 + n_2 + \dots + n_k$
+* **Ide:** Kasus **saling lepas** (*mutually exclusive*) — setiap cara pada satu kasus tidak dapat terjadi bersamaan dengan kasus lainnya, sehingga banyak caranya dijumlahkan.
+* **Keterangan:** $n_i$ = banyak cara pada kasus ke-$i$; $k$ = banyak kasus.
+* **Kata Kunci:** **"atau"** (yang tidak bisa terjadi bersamaan).
+
+### 2. Aturan Pengurangan (*Subtraction Rule*) $\to$ Prinsip Inklusi-Eksklusi
+* **Rumus:** $n_1 + n_2 - m$ (dalam notasi himpunan: $|A \cup B| = |A| + |B| - |A \cap B|$)
+* **Ide:** Kasus **beririsan** — terdapat cara yang masuk ke kedua kasus sekaligus sehingga terjadi penghitungan ganda (*double counting*), maka banyaknya irisan harus dikurangkan.
+* **Keterangan:** $n_1, n_2$ = banyak cara kasus 1 dan kasus 2; $m = |A_1 \cap A_2|$ = banyak cara yang beririsan antara kasus 1 dan kasus 2.
+* **Kata Kunci:** **"atau" yang bisa terjadi bersamaan**.
+* *(Tambahan — Pendekatan Komplemen)*: Untuk menghitung banyak cara yang memenuhi syarat tertentu, sering kali lebih mudah menghitung $\text{Cara memenuhi} = \text{Total seluruh cara} - \text{Cara yang melanggar syarat}$.
+
+### 3. Aturan Perkalian (*Product Rule*)
+* **Rumus:** $n_1 \cdot n_2 \cdot \dots \cdot n_k$
+* **Ide:** Pekerjaan **bertahap** — prosedur terdiri dari beberapa tahap yang saling terhubung dan seluruh tahap harus dilakukan.
+* **Keterangan:** $n_i$ = banyak pilihan pada tahap ke-$i$; $k$ = banyak tahap.
+* **Kata Kunci:** **"dan"**, **"lalu"**.
+
+### 4. Aturan Pembagian (*Division Rule*)
+* **Rumus:** $\dfrac{n}{d}$
+* **Ide:** Cara yang **identik** — terdapat beberapa hasil penghitungan berbeda yang sebenarnya merepresentasikan penyelesaian yang sama/identik sehingga terjadi *double counting*.
+* **Keterangan:** $n$ = banyak cara seluruh tahapan sebelum penyetaraan; $d$ = banyak cara yang terhitung identik untuk setiap satu konfigurasi unik.
+* **Kata Kunci:** **"urutan tidak diperhatikan"**, **"objek identik"**.
+
+---
+
+## 5.2 Prinsip Sarang Merpati (*Pigeonhole Principle*)
+
+### Bentuk Dasar
+Jika terdapat **$k + 1$ objek atau lebih** yang ditempatkan ke dalam **$k$ kelompok (sangkar)**, maka pasti terdapat **setidaknya satu kelompok** yang diisi oleh **lebih dari satu objek** (minimal $2$ objek).
+
+### Bentuk Umum (*Generalized Pigeonhole Principle*)
+Jika terdapat **$N$ objek** dan **$K$ kelompok**, maka pasti terdapat **setidaknya satu kelompok** yang diisi oleh **minimal $\left\lceil \dfrac{N}{K} \right\rceil$ objek**.
+
+* **Contoh:** Jika terdapat $10$ merpati ($N = 10$) dan $4$ sangkar ($K = 4$), maka setidaknya ada $1$ sangkar yang diisi oleh minimal $\lceil 10 / 4 \rceil = \lceil 2.5 \rceil = 3$ merpati.
+
+> **Tambahan — Mencari Jumlah Objek Minimum ($N_{\min}$):**  
+> Jika diketahui ada $K$ kelompok dan kita ingin menjamin setidaknya ada satu kelompok berisi minimal $m$ objek, maka syaratnya adalah:
+> $$\left\lceil \frac{N}{K} \right\rceil \ge m \iff \frac{N}{K} > m - 1 \iff N > K(m - 1)$$
+> Karena $N$ bilangan bulat, maka jumlah objek minimum yang dibutuhkan adalah:
+> $$N_{\min} = K(m - 1) + 1$$
+> *(Intuisi skenario terburuk: isi setiap dari $K$ kelompok dengan maksimal $m-1$ objek dahulu, lalu tambahkan $1$ objek lagi agar pasti ada kelompok yang mencapai $m$ objek).*
+
+---
+
+## 5.3 Permutasi dan Kombinasi
+
+### 1. Permutasi (Tanpa Perulangan)
+* **Definisi:** Banyak cara mengambil $r$ objek dari $n$ objek berbeda, **dengan memperhatikan urutan** ($0 \le r \le n$).
+* **Rumus:**
+  $$P(n, r) = \frac{n!}{(n - r)!}$$
+  *(Kasus khusus: menyusun seluruh $n$ objek berbeda memiliki $P(n, n) = n!$ cara).*
+
+### 2. Kombinasi (Tanpa Perulangan)
+* **Definisi:** Banyak cara mengambil $r$ objek dari $n$ objek berbeda, **tanpa memperhatikan urutan** ($0 \le r \le n$).
+* **Rumus:**
+  $$C(n, r) = \binom{n}{r} = \frac{n!}{r!(n - r)!}$$
+* **Sifat Simetri:** $C(n, r) = C(n, n - r)$.
+
+### 3. Permutasi dengan Perulangan
+* **Definisi:** Banyak cara mengambil $r$ objek dari $n$ jenis objek (**memperhatikan urutan**), dengan syarat **setiap objek boleh diambil lebih dari sekali** (persediaan tidak terbatas).
+* **Rumus:**
+  $$n^r$$
+
+### 4. Permutasi dengan Unsur Identik
+* **Definisi:** Banyak cara mengacak/menyusun $n$ objek dalam satu barisan, di mana di antaranya terdapat objek-objek yang sama / identik.
+* **Rumus:**
+  $$\frac{n!}{n_1! \, n_2! \cdots n_k!}$$
+* **Keterangan:** $n_1, n_2, \dots, n_k$ adalah banyak kemunculan masing-masing jenis objek yang identik (dengan $n_1 + n_2 + \dots + n_k = n$).
+
+### 5. Kombinasi dengan Perulangan (*Stars and Bars*)
+* **Definisi:** Banyak cara memilih $r$ objek (**tanpa memperhatikan urutan**) dari $n$ kemungkinan jenis objek dengan persediaan tak terbatas (objek sejenis identik).
+* Secara matematis, ini ekuivalen dengan mencari banyak solusi bilangan bulat non-negatif dari persamaan:
+  $$x_1 + x_2 + \dots + x_n = r, \qquad x_i \ge 0$$
+* **Rumus:**
+  $$C(n + r - 1, r) = C(n + r - 1, n - 1) = \frac{(n + r - 1)!}{r!(n - 1)!}$$
+
+#### Intuisi Konsep *Stars and Bars*
+Untuk membagi $r$ objek identik (*stars*, $\star$) ke dalam $n$ jenis/kelompok berbeda, kita membutuhkan tepat **$n - 1$ buah sekat (*bars*, $\mid$)**.
+* Total elemen yang perlu disusun adalah $r$ objek + $(n - 1)$ sekat = $n + r - 1$ posisi.
+* Kita cukup menentukan cara meletakkan $(n - 1)$ sekat (atau memilih $r$ posisi objek) dari total $n + r - 1$ posisi yang tersedia, menghasilkan $C(n + r - 1, n - 1) = C(n + r - 1, r)$.
+
+#### Penanganan Syarat Batas pada *Stars and Bars* *(Tambahan Penting)*
+1. **Syarat Batas Bawah ($x_i \ge a$):**  
+   Ambil/alokasikan terlebih dahulu $a$ objek pasti ke jenis $x_i$ (substitusi $x_i' = x_i - a \ge 0$). Total objek yang tersisa untuk dibagikan ke $n$ jenis berkurang menjadi $r_{\text{sisa}} = r - a$.
+2. **Syarat Batas Atas ($x_i \le b$):**  
+   Dapat diselesaikan dengan dua pendekatan:
+   * **Cara 1 (Komplemen):** Hitung total cara (setelah menerapkan syarat batas bawah jika ada), lalu kurangi dengan banyak cara yang **melanggar** batas atas (yaitu $x_i \ge b + 1$, yang diselesaikan seperti syarat batas bawah).
+   * **Cara 2 (Pemecahan Kasus):** Pisahkan kasus berdasarkan nilai eksak $x_i = 0, 1, 2, \dots, b$. Pada tiap kasus, jenis $x_i$ tidak lagi ikut dihitung pada sisa distribusi, sehingga jumlah jenis tersisa menjadi $n - 1$ (jumlah sekat berkurang $1$) dan jumlah objek tersisa berkurang sebesar nilai $x_i$. Lalu jumlahkan seluruh kasus dengan Aturan Penjumlahan.
+
+### Tabel Ringkasan Pemilihan Rumus
+
+| Kondisi | Urutan Diperhatikan | Urutan Tidak Diperhatikan |
+| :--- | :---: | :---: |
+| **Tanpa Perulangan** | Permutasi: $P(n, r) = \dfrac{n!}{(n-r)!}$ | Kombinasi: $C(n, r) = \dfrac{n!}{r!(n-r)!}$ |
+| **Dengan Perulangan** | $n^r$ | *Stars and Bars*: $C(n + r - 1, r)$ |
+| **Menyusun $n$ objek dengan unsur identik** | $\dfrac{n!}{n_1! \, n_2! \cdots n_k!}$ | — |
+
+---
+
+## 5.4 Koefisien Binomial & Teorema Binomial
+
+* **Koefisien:** Angka pengali dari suatu suku aljabar.
+* **Binomial:** Ekspresi aljabar yang terdiri dari dua suku, misalnya $(x + y)$.
+
+### Intuisi Ekspansi Binomial
+Pada $(x + y)^3 = (x + y)(x + y)(x + y)$, setiap suku hasil ekspansi diperoleh dengan memilih satu unsur ($x$ atau $y$) dari tiap faktor lalu mengalikannya.
+* Misalnya, suku $xy^2$ terbentuk dari $x \cdot y \cdot y$, $y \cdot x \cdot y$, dan $y \cdot y \cdot x$ — terdapat tepat $\binom{3}{2} = 3$ cara memilih dua faktor yang menyumbang $y$ (dan sisanya menyumbang $x$).
+* Karena $(x + y)^3 = x^3 + 3x^2y + 3xy^2 + y^3$, maka koefisien dari $xy^2$ adalah $3$.
+
+### Teorema Binomial (Bentuk Umum)
+$$(x + y)^n = \sum_{j=0}^{n} \binom{n}{j} x^{n-j} y^j$$
+
+### Teorema Binomial (Dengan Koefisien Suku Binomial)
+$$(ax + by)^n = \sum_{j=0}^{n} \binom{n}{j} a^{n-j} b^j x^{n-j} y^j$$
+
+**Keterangan:**
+* $n$ : pangkat (derajat) dari binomial.
+* $j$ : indeks penjumlahan yang berjalan dari $0$ sampai $n$.
+* $a$ : koefisien dari suku pertama ($x$).
+* $b$ : koefisien dari suku kedua ($y$).
+
+### Catatan Penting Penerapan Teorema Binomial *(Tambahan)*
+1. **Pemisahan Koefisien dan Suku Variabel:** Pada suku ke-$j$, bagian **koefisien** adalah $\binom{n}{j} a^{n-j} b^j$, sedangkan bagian **variabel** adalah $x^{n-j} y^j$.
+2. **Variabel Berpangkat:** Jika bentuknya $(ax^p + by^q)^n$, substitusikan $x \to x^p$ dan $y \to y^q$, sehingga suku umumnya adalah:
+   $$\binom{n}{j} a^{n-j} b^j (x^p)^{n-j} (y^q)^j = \binom{n}{j} a^{n-j} b^j x^{p(n-j)} y^{qj}$$
+3. **Tanda Negatif:** Jika salah satu atau kedua suku bertanda negatif (misal $(ax - by)^n$), pastikan tanda negatifnya diikutsertakan dalam $a$ atau $b$ beserta pangkatnya (misal $(-b)^j$).
+4. **Sifat Simetri:** Karena $\binom{n}{j} = \binom{n}{n-j}$, nilai koefisien binomial bersifat simetris. Ketika mencari suku yang memiliki koefisien tertentu (terutama saat $a$ dan $b$ simetris seperti $a = b = \pm 1$), periksa kedua kemungkinan indeks yaitu $j$ dan $n - j$.
