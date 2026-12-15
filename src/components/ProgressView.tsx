@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { ArrowUpRight, RotateCcw } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import type { ExamPaperId, ProgressMap, SubCpmkId } from '../types/exam';
+import { EDITORIAL_EASE } from '../utils/motion';
 import {
   computeOverallStats,
   computePaperStats,
@@ -48,40 +50,55 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
           </div>
 
           <div className="shrink-0">
-            {!confirmReset ? (
-              <button
-                type="button"
-                onClick={() => setConfirmReset(true)}
-                disabled={!hasAnyProgress}
-                className="inline-flex items-center gap-2 border border-neutral-300 dark:border-neutral-700 px-3.5 py-2 text-xs font-medium text-neutral-700 dark:text-neutral-300 hover:border-[#0A0A0A] hover:text-[#0A0A0A] dark:hover:border-[#FAFAFA] dark:hover:text-[#FAFAFA] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors whitespace-nowrap"
-              >
-                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Reset Progres</span>
-              </button>
-            ) : (
-              <div className="flex items-center gap-2">
-                <span className="text-xs text-neutral-600 dark:text-neutral-400">
-                  Hapus semua status, tanda &amp; catatan?
-                </span>
-                <button
+            <AnimatePresence mode="wait" initial={false}>
+              {!confirmReset ? (
+                <motion.button
+                  key="reset-btn"
                   type="button"
-                  onClick={() => {
-                    onResetAll();
-                    setConfirmReset(false);
-                  }}
-                  className="bg-[#0A0A0A] dark:bg-[#FAFAFA] text-[#FAFAFA] dark:text-[#0A0A0A] px-3 py-1.5 text-xs font-medium cursor-pointer"
+                  initial={{ opacity: 0, y: 3 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -3 }}
+                  transition={{ duration: 0.15, ease: EDITORIAL_EASE }}
+                  whileTap={{ scale: 0.96 }}
+                  onClick={() => setConfirmReset(true)}
+                  disabled={!hasAnyProgress}
+                  className="inline-flex items-center gap-2 border border-neutral-300 dark:border-neutral-700 px-3.5 py-2 text-xs font-medium text-neutral-700 dark:text-neutral-300 hover:border-[#0A0A0A] hover:text-[#0A0A0A] dark:hover:border-[#FAFAFA] dark:hover:text-[#FAFAFA] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors whitespace-nowrap"
                 >
-                  Ya, Hapus
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setConfirmReset(false)}
-                  className="border border-neutral-300 dark:border-neutral-700 px-3 py-1.5 text-xs text-neutral-600 dark:text-neutral-300 cursor-pointer"
+                  <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Reset Progres</span>
+                </motion.button>
+              ) : (
+                <motion.div
+                  key="reset-confirm"
+                  initial={{ opacity: 0, y: 3 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -3 }}
+                  transition={{ duration: 0.15, ease: EDITORIAL_EASE }}
+                  className="flex items-center gap-2"
                 >
-                  Batal
-                </button>
-              </div>
-            )}
+                  <span className="text-xs text-neutral-600 dark:text-neutral-400">
+                    Hapus semua status, tanda &amp; catatan?
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onResetAll();
+                      setConfirmReset(false);
+                    }}
+                    className="bg-[#0A0A0A] dark:bg-[#FAFAFA] text-[#FAFAFA] dark:text-[#0A0A0A] px-3 py-1.5 text-xs font-medium cursor-pointer"
+                  >
+                    Ya, Hapus
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setConfirmReset(false)}
+                    className="border border-neutral-300 dark:border-neutral-700 px-3 py-1.5 text-xs text-neutral-600 dark:text-neutral-300 cursor-pointer"
+                  >
+                    Batal
+                  </button>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
         </div>
 
@@ -146,9 +163,16 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
         </div>
 
         <div className="divide-y divide-neutral-200 dark:divide-neutral-800 border-b border-neutral-200 dark:border-neutral-800">
-          {paperStats.map((paper) => (
-            <div
+          {paperStats.map((paper, idx) => (
+            <motion.div
               key={paper.paperId}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 0.25,
+                delay: idx * 0.045,
+                ease: EDITORIAL_EASE,
+              }}
               className="grid grid-cols-1 md:grid-cols-[1.4fr_1fr_auto] gap-4 py-5 items-center"
             >
               <div className="space-y-1">
@@ -169,10 +193,16 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
                   <span>{paper.totalPoints > 0 ? 'Progres poin' : 'Progres soal'}</span>
                   <span>{paper.completionRate}%</span>
                 </div>
-                <div className="h-[2px] w-full bg-neutral-200 dark:bg-neutral-800">
-                  <div
-                    className="h-full bg-[#0A0A0A] dark:bg-[#FAFAFA] transition-all duration-300"
-                    style={{ width: `${paper.completionRate}%` }}
+                <div className="h-[2px] w-full bg-neutral-200 dark:bg-neutral-800 overflow-hidden">
+                  <motion.div
+                    initial={{ scaleX: 0 }}
+                    animate={{ scaleX: paper.completionRate / 100 }}
+                    transition={{
+                      duration: 0.55,
+                      delay: 0.1 + idx * 0.05,
+                      ease: EDITORIAL_EASE,
+                    }}
+                    className="h-full w-full origin-left bg-[#0A0A0A] dark:bg-[#FAFAFA]"
                   />
                 </div>
               </div>
@@ -180,12 +210,15 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
               <button
                 type="button"
                 onClick={() => onOpenPaper(paper.paperId)}
-                className="inline-flex items-center justify-self-start md:justify-self-end gap-1 text-xs font-medium text-[#0A0A0A] dark:text-[#FAFAFA] hover:underline underline-offset-4 cursor-pointer whitespace-nowrap"
+                className="group inline-flex items-center justify-self-start md:justify-self-end gap-1 text-xs font-medium text-[#0A0A0A] dark:text-[#FAFAFA] hover:underline underline-offset-4 cursor-pointer whitespace-nowrap"
               >
                 <span>Buka paket</span>
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                <ArrowUpRight
+                  className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
               </button>
-            </div>
+            </motion.div>
           ))}
         </div>
       </section>

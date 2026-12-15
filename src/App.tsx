@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
+import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { ArchiveView } from './components/ArchiveView';
 import { CheatsheetView } from './components/CheatsheetView';
 import { Header } from './components/Header';
 import { PracticeWorkspace } from './components/PracticeWorkspace';
 import { ProgressView } from './components/ProgressView';
 import { ALL_QUESTIONS, EXAM_PAPERS } from './data/exams';
+import { PAGE_TRANSITION } from './utils/motion';
 import type {
   ActiveTab,
   ExamPaperId,
@@ -257,82 +259,94 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAFAFA] dark:bg-[#0A0A0A] text-[#0A0A0A] dark:text-[#FAFAFA]">
-      <Header
-        activeTab={activeTab}
-        isSimulation={isSimulation}
-        isDark={isDark}
-        onSelectTab={(tab) => {
-          setActiveTab(tab);
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }}
-        onToggleSimulation={handleToggleHeaderSimulation}
-        onToggleTheme={() => setIsDark((prev) => !prev)}
-      />
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen flex flex-col bg-[#FAFAFA] dark:bg-[#0A0A0A] text-[#0A0A0A] dark:text-[#FAFAFA]">
+        <Header
+          activeTab={activeTab}
+          isSimulation={isSimulation}
+          isDark={isDark}
+          onSelectTab={(tab) => {
+            setActiveTab(tab);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+          onToggleSimulation={handleToggleHeaderSimulation}
+          onToggleTheme={() => setIsDark((prev) => !prev)}
+        />
 
-      <div className="flex-1">
-        {activeTab === 'archive' && (
-          <ArchiveView
-            progress={progress}
-            lastQuestionId={lastQuestionId}
-            onOpenPaper={handleOpenPaper}
-            onStartSimulation={handleStartSimulation}
-            onPracticeTopic={handlePracticeTopic}
-            onOpenBookmarked={handleOpenBookmarked}
-          />
-        )}
+        <div className="flex-1">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={activeTab}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={PAGE_TRANSITION}
+            >
+              {activeTab === 'archive' && (
+                <ArchiveView
+                  progress={progress}
+                  lastQuestionId={lastQuestionId}
+                  onOpenPaper={handleOpenPaper}
+                  onStartSimulation={handleStartSimulation}
+                  onPracticeTopic={handlePracticeTopic}
+                  onOpenBookmarked={handleOpenBookmarked}
+                />
+              )}
 
-        {activeTab === 'practice' && (
-          <PracticeWorkspace
-            progress={progress}
-            filter={filter}
-            selectedQuestionId={selectedQuestionId}
-            isSimulation={isSimulation}
-            simulationPaperId={simulationPaperId}
-            simulationSecondsLeft={simulationSecondsLeft}
-            simulationRunning={simulationRunning}
-            onChangeFilter={handleChangeFilter}
-            onSelectQuestion={recordLastQuestion}
-            onUpdateStatus={handleUpdateStatus}
-            onToggleBookmark={handleToggleBookmark}
-            onUpdateNotes={handleUpdateNotes}
-            onToggleSimulationPause={() =>
-              setSimulationRunning((prev) => !prev)
-            }
-            onResetSimulationTimer={() => {
-              setSimulationSecondsLeft(DEFAULT_SIMULATION_SECONDS);
-              setSimulationRunning(true);
-            }}
-            onExitSimulation={() => {
-              setIsSimulation(false);
-              setSimulationRunning(false);
-            }}
-          />
-        )}
+              {activeTab === 'practice' && (
+                <PracticeWorkspace
+                  progress={progress}
+                  filter={filter}
+                  selectedQuestionId={selectedQuestionId}
+                  isSimulation={isSimulation}
+                  simulationPaperId={simulationPaperId}
+                  simulationSecondsLeft={simulationSecondsLeft}
+                  simulationRunning={simulationRunning}
+                  onChangeFilter={handleChangeFilter}
+                  onSelectQuestion={recordLastQuestion}
+                  onUpdateStatus={handleUpdateStatus}
+                  onToggleBookmark={handleToggleBookmark}
+                  onUpdateNotes={handleUpdateNotes}
+                  onToggleSimulationPause={() =>
+                    setSimulationRunning((prev) => !prev)
+                  }
+                  onResetSimulationTimer={() => {
+                    setSimulationSecondsLeft(DEFAULT_SIMULATION_SECONDS);
+                    setSimulationRunning(true);
+                  }}
+                  onExitSimulation={() => {
+                    setIsSimulation(false);
+                    setSimulationRunning(false);
+                  }}
+                />
+              )}
 
-        {activeTab === 'cheatsheet' && <CheatsheetView />}
+              {activeTab === 'cheatsheet' && <CheatsheetView />}
 
-        {activeTab === 'progress' && (
-          <ProgressView
-            progress={progress}
-            onOpenPaper={(paperId) => handleOpenPaper(paperId)}
-            onPracticeTopic={handlePracticeTopic}
-            onOpenBookmarked={() => handleOpenBookmarked()}
-            onResetAll={handleResetAll}
-          />
-        )}
-      </div>
-
-      <footer className="border-t border-neutral-200 dark:border-neutral-800 py-6 mt-12">
-        <div className="mx-auto max-w-[1160px] px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-neutral-500 dark:text-neutral-400">
-          <p className="font-sans text-[11px] font-semibold tracking-[0.12em] text-[#0A0A0A] dark:text-[#FAFAFA]">
-            MD HOLY PREP
-          </p>
-          <p className="font-mono text-[11px]">
-            CSGE601010 · UAS Gasal 2021/2022 – 2025/2026
-          </p>
+              {activeTab === 'progress' && (
+                <ProgressView
+                  progress={progress}
+                  onOpenPaper={(paperId) => handleOpenPaper(paperId)}
+                  onPracticeTopic={handlePracticeTopic}
+                  onOpenBookmarked={() => handleOpenBookmarked()}
+                  onResetAll={handleResetAll}
+                />
+              )}
+            </motion.div>
+          </AnimatePresence>
         </div>
-      </footer>
-    </div>
+
+        <footer className="border-t border-neutral-200 dark:border-neutral-800 py-6 mt-12">
+          <div className="mx-auto max-w-[1160px] px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-neutral-500 dark:text-neutral-400">
+            <p className="font-sans text-[11px] font-semibold tracking-[0.12em] text-[#0A0A0A] dark:text-[#FAFAFA]">
+              MD HOLY PREP
+            </p>
+            <p className="font-mono text-[11px]">
+              CSGE601010 · UAS Gasal 2021/2022 – 2025/2026
+            </p>
+          </div>
+        </footer>
+      </div>
+    </MotionConfig>
   );
 }

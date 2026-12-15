@@ -1,7 +1,9 @@
 import React from 'react';
 import { ArrowRight, ArrowUpRight, Bookmark } from 'lucide-react';
+import { motion } from 'motion/react';
 import { ALL_QUESTIONS, EXAM_PAPERS, SUB_CPMK_LIST } from '../data/exams';
 import type { ExamPaperId, ProgressMap, SubCpmkId } from '../types/exam';
+import { EDITORIAL_EASE } from '../utils/motion';
 import {
   computeOverallStats,
   computePaperStats,
@@ -101,8 +103,15 @@ export const ArchiveView: React.FC<ArchiveViewProps> = ({
             const donePoints = stat?.donePoints ?? 0;
 
             return (
-              <article
+              <motion.article
                 key={paper.id}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.28,
+                  delay: index * 0.05,
+                  ease: EDITORIAL_EASE,
+                }}
                 className="grid grid-cols-1 md:grid-cols-[40px_1fr_auto] gap-5 py-7 items-start"
               >
                 <span className="hidden md:block font-mono text-xs text-neutral-400 dark:text-neutral-500 tabular-figures pt-1.5">
@@ -133,9 +142,12 @@ export const ArchiveView: React.FC<ArchiveViewProps> = ({
                       const bookmarked = isQuestionBookmarked(progress, q.id);
                       const topicTitle = getSubCpmkTopicNames(q.subCpmks);
                       return (
-                        <button
+                        <motion.button
                           key={q.id}
                           type="button"
+                          whileHover={{ y: -1.5 }}
+                          whileTap={{ scale: 0.93 }}
+                          transition={{ duration: 0.14, ease: EDITORIAL_EASE }}
                           onClick={() => onOpenPaper(paper.id, q.id)}
                           title={`Soal ${q.number} · ${topicTitle}${q.points > 0 ? ` (${q.points} poin)` : ''}${bookmarked ? ' · Ditandai' : ''}`}
                           aria-label={`Buka ${paper.shortYear} Soal ${q.number}, ${topicTitle}${bookmarked ? ', ditandai' : ''}`}
@@ -158,7 +170,7 @@ export const ArchiveView: React.FC<ArchiveViewProps> = ({
                               }`}
                             />
                           )}
-                        </button>
+                        </motion.button>
                       );
                     })}
                   </div>
@@ -173,16 +185,20 @@ export const ArchiveView: React.FC<ArchiveViewProps> = ({
                     Simulasi
                   </button>
 
-                  <button
+                  <motion.button
                     type="button"
+                    whileTap={{ scale: 0.96 }}
                     onClick={() => onOpenPaper(paper.id)}
-                    className="inline-flex items-center gap-2 bg-[#0A0A0A] dark:bg-[#FAFAFA] text-[#FAFAFA] dark:text-[#0A0A0A] px-4 py-2 text-xs font-medium hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors cursor-pointer whitespace-nowrap"
+                    className="group/btn inline-flex items-center gap-2 bg-[#0A0A0A] dark:bg-[#FAFAFA] text-[#FAFAFA] dark:text-[#0A0A0A] px-4 py-2 text-xs font-medium hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors cursor-pointer whitespace-nowrap"
                   >
                     <span>Latihan</span>
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </button>
+                    <ArrowRight
+                      className="h-3.5 w-3.5 transition-transform duration-150 group-hover/btn:translate-x-0.5"
+                      aria-hidden="true"
+                    />
+                  </motion.button>
                 </div>
-              </article>
+              </motion.article>
             );
           })}
         </div>
@@ -256,12 +272,19 @@ export const ArchiveView: React.FC<ArchiveViewProps> = ({
         </div>
 
         <div className="divide-y divide-neutral-200 dark:divide-neutral-800 border-b border-neutral-200 dark:border-neutral-800">
-          {SUB_CPMK_LIST.map((topic) => {
+          {SUB_CPMK_LIST.map((topic, idx) => {
             const stat = topicStats.find((t) => t.id === topic.id);
             return (
-              <button
+              <motion.button
                 key={topic.id}
                 type="button"
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.24,
+                  delay: 0.1 + idx * 0.025,
+                  ease: EDITORIAL_EASE,
+                }}
                 onClick={() => onPracticeTopic(topic.id)}
                 className="group w-full text-left grid grid-cols-[100px_1fr_auto] sm:grid-cols-[120px_1fr_auto] gap-4 py-3.5 items-center hover:bg-neutral-100/70 dark:hover:bg-neutral-900/50 px-2 -mx-2 transition-colors cursor-pointer"
               >
@@ -278,11 +301,11 @@ export const ArchiveView: React.FC<ArchiveViewProps> = ({
                     {stat?.doneQuestions ?? 0}/{stat?.totalQuestions ?? 0} soal
                   </span>
                   <ArrowUpRight
-                    className="h-3.5 w-3.5 text-neutral-400 group-hover:text-[#0A0A0A] dark:group-hover:text-[#FAFAFA]"
+                    className="h-3.5 w-3.5 text-neutral-400 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#0A0A0A] dark:group-hover:text-[#FAFAFA]"
                     aria-hidden="true"
                   />
                 </span>
-              </button>
+              </motion.button>
             );
           })}
         </div>

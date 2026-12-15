@@ -13,6 +13,13 @@ import {
   RotateCcw,
   Search,
 } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
+import {
+  ACCORDION_TRANSITION,
+  COLLAPSE_VARIANTS,
+  EDITORIAL_EASE,
+  TAB_SPRING,
+} from '../utils/motion';
 import {
   ALL_QUESTIONS,
   EXAM_PAPERS,
@@ -437,34 +444,52 @@ export const PracticeWorkspace: React.FC<PracticeWorkspaceProps> = ({
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_288px] gap-12 lg:gap-14 items-start">
             {/* Left: Authentic Exam Sheet Column */}
             <article className="max-w-[720px] space-y-8">
-              {/* Quiet metadata line + Tandai (Bookmark) Button */}
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800 pb-3.5">
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs text-neutral-500 dark:text-neutral-400 tabular-figures">
-                  <span>{currentQuestion.paperShortLabel}</span>
-                  <span aria-hidden="true">·</span>
-                  <span>{getSubCpmkShortLabels(currentQuestion.subCpmks)}</span>
-                </div>
-
-                <button
-                  type="button"
-                  aria-pressed={activeBookmarked}
-                  onClick={() => onToggleBookmark(currentQuestion.id)}
-                  className={`inline-flex items-center gap-1.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
-                    activeBookmarked
-                      ? 'text-[#0A0A0A] dark:text-[#FAFAFA]'
-                      : 'text-neutral-500 dark:text-neutral-400 hover:text-[#0A0A0A] dark:hover:text-[#FAFAFA]'
-                  }`}
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={currentQuestion.id}
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -4 }}
+                  transition={{ duration: 0.18, ease: EDITORIAL_EASE }}
+                  className="space-y-8"
                 >
-                  <Bookmark
-                    className={`h-3.5 w-3.5 ${activeBookmarked ? 'fill-current' : ''}`}
-                    aria-hidden="true"
-                  />
-                  <span>{activeBookmarked ? 'Ditandai' : 'Tandai'}</span>
-                </button>
-              </div>
+                  {/* Quiet metadata line + Tandai (Bookmark) Button */}
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800 pb-3.5">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs text-neutral-500 dark:text-neutral-400 tabular-figures">
+                      <span>{currentQuestion.paperShortLabel}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>{getSubCpmkShortLabels(currentQuestion.subCpmks)}</span>
+                    </div>
 
-              {/* Verbatim Question Content */}
-              <div className="space-y-6">
+                    <motion.button
+                      type="button"
+                      whileTap={{ scale: 0.94 }}
+                      aria-pressed={activeBookmarked}
+                      onClick={() => onToggleBookmark(currentQuestion.id)}
+                      className={`inline-flex items-center gap-1.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
+                        activeBookmarked
+                          ? 'text-[#0A0A0A] dark:text-[#FAFAFA]'
+                          : 'text-neutral-500 dark:text-neutral-400 hover:text-[#0A0A0A] dark:hover:text-[#FAFAFA]'
+                      }`}
+                    >
+                      <motion.span
+                        key={activeBookmarked ? 'marked' : 'unmarked'}
+                        initial={{ scale: 0.8 }}
+                        animate={{ scale: 1 }}
+                        transition={{ duration: 0.2, ease: EDITORIAL_EASE }}
+                        className="inline-flex"
+                      >
+                        <Bookmark
+                          className={`h-3.5 w-3.5 ${activeBookmarked ? 'fill-current' : ''}`}
+                          aria-hidden="true"
+                        />
+                      </motion.span>
+                      <span>{activeBookmarked ? 'Ditandai' : 'Tandai'}</span>
+                    </motion.button>
+                  </div>
+
+                  {/* Verbatim Question Content */}
+                  <div className="space-y-6">
                 <h1 className="font-serif text-[26px] sm:text-[30px] font-medium leading-[1.2] tracking-[-0.02em] text-[#0A0A0A] dark:text-[#FAFAFA]">
                   {currentQuestion.headerTitle}
                 </h1>
@@ -573,6 +598,8 @@ export const PracticeWorkspace: React.FC<PracticeWorkspaceProps> = ({
                   </div>
                 )}
               </div>
+                </motion.div>
+              </AnimatePresence>
 
               {/* Immediate Study Action Bar — directly below the question */}
               <div className="flex flex-wrap items-center justify-between gap-3 pt-5 border-t border-neutral-200 dark:border-neutral-800">
@@ -591,13 +618,21 @@ export const PracticeWorkspace: React.FC<PracticeWorkspaceProps> = ({
                         onClick={() =>
                           onUpdateStatus(currentQuestion.id, opt.value)
                         }
-                        className={`px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
+                        className={`relative px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
                           isActive
-                            ? 'bg-[#0A0A0A] text-[#FAFAFA] dark:bg-[#FAFAFA] dark:text-[#0A0A0A]'
+                            ? 'text-[#FAFAFA] dark:text-[#0A0A0A]'
                             : 'text-neutral-600 dark:text-neutral-400 hover:text-[#0A0A0A] dark:hover:text-[#FAFAFA]'
                         }`}
                       >
-                        {opt.label}
+                        {isActive && (
+                          <motion.span
+                            layoutId="practice-status-segment"
+                            aria-hidden="true"
+                            transition={TAB_SPRING}
+                            className="absolute inset-0 bg-[#0A0A0A] dark:bg-[#FAFAFA]"
+                          />
+                        )}
+                        <span className="relative z-10">{opt.label}</span>
                       </button>
                     );
                   })}
@@ -656,97 +691,122 @@ export const PracticeWorkspace: React.FC<PracticeWorkspaceProps> = ({
               </div>
 
               {/* Expandable Scratchpad & Math Symbol Toolbar */}
-              {showNotes && (
-                <section
-                  aria-labelledby="scratchpad-label"
-                  className="border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#0E0E0E] p-4 sm:p-5 space-y-3"
-                >
-                  <div className="flex items-baseline justify-between gap-4">
-                    <label
-                      id="scratchpad-label"
-                      htmlFor="answer-scratchpad"
-                      className="text-xs font-medium text-[#0A0A0A] dark:text-[#FAFAFA]"
-                    >
-                      Catatan &amp; Coretan
-                    </label>
-                    <span className="font-mono text-[11px] text-neutral-400 dark:text-neutral-500 tabular-figures">
-                      {activeNotes.trim().length > 0
-                        ? `Tersimpan · ${activeNotes.length} karakter`
-                        : 'Tersimpan otomatis'}
-                    </span>
-                  </div>
-
-                  <div
-                    role="toolbar"
-                    aria-label="Sisipkan simbol matematika"
-                    className="flex flex-wrap items-center gap-1"
+              <AnimatePresence initial={false}>
+                {showNotes && (
+                  <motion.div
+                    key="notes-drawer"
+                    initial="collapsed"
+                    animate="expanded"
+                    exit="collapsed"
+                    variants={COLLAPSE_VARIANTS}
+                    transition={ACCORDION_TRANSITION}
+                    className="overflow-hidden"
                   >
-                    {MATH_SYMBOLS.map((sym) => (
-                      <button
-                        key={sym}
-                        type="button"
-                        onClick={() => handleInsertSymbol(sym)}
-                        className="min-w-[28px] h-7 px-1.5 border border-neutral-200 dark:border-neutral-800 bg-[#FAFAFA] dark:bg-[#141414] font-mono text-xs text-neutral-700 dark:text-neutral-300 hover:border-[#0A0A0A] hover:text-[#0A0A0A] dark:hover:border-[#FAFAFA] dark:hover:text-[#FAFAFA] transition-colors cursor-pointer"
-                      >
-                        {sym}
-                      </button>
-                    ))}
-                  </div>
+                    <section
+                      aria-labelledby="scratchpad-label"
+                      className="border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#0E0E0E] p-4 sm:p-5 space-y-3"
+                    >
+                      <div className="flex items-baseline justify-between gap-4">
+                        <label
+                          id="scratchpad-label"
+                          htmlFor="answer-scratchpad"
+                          className="text-xs font-medium text-[#0A0A0A] dark:text-[#FAFAFA]"
+                        >
+                          Catatan &amp; Coretan
+                        </label>
+                        <span className="font-mono text-[11px] text-neutral-400 dark:text-neutral-500 tabular-figures">
+                          {activeNotes.trim().length > 0
+                            ? `Tersimpan · ${activeNotes.length} karakter`
+                            : 'Tersimpan otomatis'}
+                        </span>
+                      </div>
 
-                  <textarea
-                    ref={textareaRef}
-                    id="answer-scratchpad"
-                    rows={5}
-                    value={activeNotes}
-                    onChange={(e) =>
-                      onUpdateNotes(currentQuestion.id, e.target.value)
-                    }
-                    placeholder="Tulis langkah pembuktian atau catatan penting di sini..."
-                    className="w-full border border-neutral-200 dark:border-neutral-800 bg-[#FAFAFA] dark:bg-[#0A0A0A] p-3.5 font-mono text-xs sm:text-sm leading-relaxed text-[#0A0A0A] dark:text-[#FAFAFA] placeholder:text-neutral-400 dark:placeholder:text-neutral-600 focus:border-[#0A0A0A] dark:focus:border-[#FAFAFA] focus:outline-none resize-y"
-                  />
-                </section>
-              )}
+                      <div
+                        role="toolbar"
+                        aria-label="Sisipkan simbol matematika"
+                        className="flex flex-wrap items-center gap-1"
+                      >
+                        {MATH_SYMBOLS.map((sym) => (
+                          <motion.button
+                            key={sym}
+                            type="button"
+                            whileTap={{ scale: 0.92 }}
+                            onClick={() => handleInsertSymbol(sym)}
+                            className="min-w-[28px] h-7 px-1.5 border border-neutral-200 dark:border-neutral-800 bg-[#FAFAFA] dark:bg-[#141414] font-mono text-xs text-neutral-700 dark:text-neutral-300 hover:border-[#0A0A0A] hover:text-[#0A0A0A] dark:hover:border-[#FAFAFA] dark:hover:text-[#FAFAFA] transition-colors cursor-pointer"
+                          >
+                            {sym}
+                          </motion.button>
+                        ))}
+                      </div>
+
+                      <textarea
+                        ref={textareaRef}
+                        id="answer-scratchpad"
+                        rows={5}
+                        value={activeNotes}
+                        onChange={(e) =>
+                          onUpdateNotes(currentQuestion.id, e.target.value)
+                        }
+                        placeholder="Tulis langkah pembuktian atau catatan penting di sini..."
+                        className="w-full border border-neutral-200 dark:border-neutral-800 bg-[#FAFAFA] dark:bg-[#0A0A0A] p-3.5 font-mono text-xs sm:text-sm leading-relaxed text-[#0A0A0A] dark:text-[#FAFAFA] placeholder:text-neutral-400 dark:placeholder:text-neutral-600 focus:border-[#0A0A0A] dark:focus:border-[#FAFAFA] focus:outline-none resize-y"
+                      />
+                    </section>
+                  </motion.div>
+                )}
+              </AnimatePresence>
 
               {/* Progressive Disclosure Solution */}
-              {!isSimulation && showSolution && (
-                <section
-                  aria-label="Pembahasan"
-                  className="border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#0E0E0E] p-6 sm:p-7 space-y-6"
-                >
-                  <div className="border-b border-neutral-200 dark:border-neutral-800 pb-3">
-                    <h2 className="font-serif text-lg font-medium text-[#0A0A0A] dark:text-[#FAFAFA]">
-                      Pembahasan
-                    </h2>
-                  </div>
-
-                  {currentQuestion.solution && (
-                    <div className="text-[14.5px] text-neutral-800 dark:text-neutral-200">
-                      <MathText text={currentQuestion.solution} />
-                    </div>
-                  )}
-
-                  {currentQuestion.subQuestions &&
-                    currentQuestion.subQuestions.some((sq) => sq.solution) && (
-                      <div className="space-y-6">
-                        {currentQuestion.subQuestions.map((sq) =>
-                          sq.solution ? (
-                            <div
-                              key={sq.label}
-                              className="space-y-2 border-t first:border-t-0 border-neutral-100 dark:border-neutral-900 pt-4 first:pt-0"
-                            >
-                              <p className="font-mono text-xs font-medium text-[#0A0A0A] dark:text-[#FAFAFA]">
-                                Bagian {sq.label}
-                              </p>
-                              <div className="text-[14.5px] text-neutral-800 dark:text-neutral-200">
-                                <MathText text={sq.solution} />
-                              </div>
-                            </div>
-                          ) : null
-                        )}
+              <AnimatePresence initial={false}>
+                {!isSimulation && showSolution && (
+                  <motion.div
+                    key="solution-drawer"
+                    initial="collapsed"
+                    animate="expanded"
+                    exit="collapsed"
+                    variants={COLLAPSE_VARIANTS}
+                    transition={ACCORDION_TRANSITION}
+                    className="overflow-hidden"
+                  >
+                    <section
+                      aria-label="Pembahasan"
+                      className="border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#0E0E0E] p-6 sm:p-7 space-y-6"
+                    >
+                      <div className="border-b border-neutral-200 dark:border-neutral-800 pb-3">
+                        <h2 className="font-serif text-lg font-medium text-[#0A0A0A] dark:text-[#FAFAFA]">
+                          Pembahasan
+                        </h2>
                       </div>
-                    )}
-                </section>
-              )}
+
+                      {currentQuestion.solution && (
+                        <div className="text-[14.5px] text-neutral-800 dark:text-neutral-200">
+                          <MathText text={currentQuestion.solution} />
+                        </div>
+                      )}
+
+                      {currentQuestion.subQuestions &&
+                        currentQuestion.subQuestions.some((sq) => sq.solution) && (
+                          <div className="space-y-6">
+                            {currentQuestion.subQuestions.map((sq) =>
+                              sq.solution ? (
+                                <div
+                                  key={sq.label}
+                                  className="space-y-2 border-t first:border-t-0 border-neutral-100 dark:border-neutral-900 pt-4 first:pt-0"
+                                >
+                                  <p className="font-mono text-xs font-medium text-[#0A0A0A] dark:text-[#FAFAFA]">
+                                    Bagian {sq.label}
+                                  </p>
+                                  <div className="text-[14.5px] text-neutral-800 dark:text-neutral-200">
+                                    <MathText text={sq.solution} />
+                                  </div>
+                                </div>
+                              ) : null
+                            )}
+                          </div>
+                        )}
+                    </section>
+                  </motion.div>
+                )}
+              </AnimatePresence>
 
               {/* Previous / Next Navigation + Quiet Shortcut Legend */}
               <div className="space-y-4 pt-5 border-t border-neutral-200 dark:border-neutral-800">
@@ -908,27 +968,39 @@ export const PracticeWorkspace: React.FC<PracticeWorkspaceProps> = ({
                   )}
                 </button>
 
-                {showIdentitiesRail && (
-                  <div className="space-y-3 pt-1 max-h-[340px] overflow-y-auto overflow-x-hidden thin-scrollbar pr-1 text-xs">
-                    {SET_IDENTITIES_APPENDIX.map((group) => (
-                      <div
-                        key={group.name}
-                        className="border-b border-neutral-200/70 dark:border-neutral-800/70 pb-2.5 last:border-b-0 space-y-1"
-                      >
-                        <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
-                          {group.name}
-                        </p>
-                        {group.identities.map((idn) => (
-                          <MathText
-                            key={idn}
-                            text={idn}
-                            className="space-y-0 text-[13px]"
-                          />
+                <AnimatePresence initial={false}>
+                  {showIdentitiesRail && (
+                    <motion.div
+                      key="identities-rail"
+                      initial="collapsed"
+                      animate="expanded"
+                      exit="collapsed"
+                      variants={COLLAPSE_VARIANTS}
+                      transition={ACCORDION_TRANSITION}
+                      className="overflow-hidden"
+                    >
+                      <div className="space-y-3 pt-1 max-h-[340px] overflow-y-auto overflow-x-hidden thin-scrollbar pr-1 text-xs">
+                        {SET_IDENTITIES_APPENDIX.map((group) => (
+                          <div
+                            key={group.name}
+                            className="border-b border-neutral-200/70 dark:border-neutral-800/70 pb-2.5 last:border-b-0 space-y-1"
+                          >
+                            <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
+                              {group.name}
+                            </p>
+                            {group.identities.map((idn) => (
+                              <MathText
+                                key={idn}
+                                text={idn}
+                                className="space-y-0 text-[13px]"
+                              />
+                            ))}
+                          </div>
                         ))}
                       </div>
-                    ))}
-                  </div>
-                )}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             </aside>
           </div>
